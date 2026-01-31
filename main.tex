@@ -1,0 +1,498 @@
+\documentclass[12pt]{article}
+
+% House style preamble
+\input{.house-style/preamble.tex}
+
+% AVM/feature-structure notation
+\usepackage{langsci-avm}
+
+% Update PDF metadata
+\hypersetup{
+  pdftitle={Toward an Object-Level Mereology of Language}
+}
+
+\setlength{\headheight}{14pt}
+\addtolength{\topmargin}{-2pt}
+
+\title{Toward an Object-Level Mereology of Language}
+\author{Brett Reynolds \orcidlink{0000-0003-0073-7195}%
+\thanks{Contact: \href{mailto:brett.reynolds@humber.ca}{brett.reynolds@humber.ca}}\\
+Humber Polytechnic \& University of Toronto}
+\date{\today}
+
+\newcommand{\fusion}{\mathbin{\sqcup}}
+\newcommand{\overlap}{\operatorname{overlap}}
+\newcommand{\adjac}{\operatorname{adjac}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Object-level mereology treats language itself as the domain. Classical
+extensional mereology is a poor fit for linguistic objects because it
+presupposes extensionality, spatial adjacency, and crisp parthood. The paper
+sketches a non-classical toolkit for language: typed parthood for distinct
+representational lenses, adjacency for interfaces, fusion for constructions,
+and stabiliser profiles for persistence. It integrates findings from phonology,
+morphology, syntax, and semantics with a homeostatic property cluster view of
+linguistic kinds, yielding testable predictions about boundary behaviour. The
+primitives are implemented in a typed feature-structure metalanguage (HPSG/
+SBCG-style) rather than a bespoke formalism. The framework is modality-neutral
+and targets systems where operator material can be suprasegmental or embedded.
+\end{abstract}
+
+\section{Introduction}
+
+The disciplinary mereology asks what counts as a part of linguistics. An
+object-level mereology asks what counts as a part of language itself. That
+second question is harder than it looks. Language is a system of interacting
+constraints, not a tree of nested physical components. Phonology, morphology,
+syntax, semantics, and pragmatics cross-cut, and the same form participates in
+multiple systems at once.
+
+Cross-linguistic diversity sharpens the point. In signed and tonal systems,
+operator material can be suprasegmental and temporally overlapping; in
+polysynthetic systems, operators and arguments can be packaged inside
+word-like units, so word boundaries are not reliable part boundaries. Any
+object-level mereology that presupposes English-like segmentation or
+concatenation will miss these structures.
+
+This paper offers a scaffold for the object level. It keeps the parthood
+relation but indexes it to the lens that makes it intelligible. It also adds an
+interface relation for adjacency and a fusion operator for constructions, then
+ties those relations to stabilising mechanisms. The goal is modest: make claims
+about parts precise and empirically diagnosable rather than purely ontological.
+
+To make those claims explicit, I implement the primitives in a typed feature-
+structure metalanguage as used in HPSG/SBCG. The point is not to adopt a full
+grammar theory but to use a mature representational technology for formal
+parts, shared structure, and constraint failure. This provides a concrete place
+for the mereological primitives to live.
+
+The proposal assumes no level privilege. Parts can be stabilised at multiple
+scales, and no single level is ontologically basic by default. That is why the
+parthood claims below are lens-indexed rather than hierarchical.
+
+\section{Classical mereology and its limits}
+
+Classical extensional mereology starts with a single parthood relation and
+builds a calculus of individuals. The Leonard--Goodman system makes parthood
+reflexive, transitive, and antisymmetric, and it yields extensionality: if two
+wholes have the same proper parts, they are identical \citep{leonardGoodman1940calculus}.
+That works for many material aggregates, but it doesn't for language.
+
+Suprasegmental and simultaneous realisations, and word-internal clause
+packaging, already break extensionality based on segmentation. Extensionality
+based on segmentation is therefore the wrong default.
+
+Non-extensionality is routine in linguistic structure. The same morphemes can
+compose distinct words with different order or structure, and identical strings
+can realise distinct functions. The whole is not determined by the multiset of
+parts, which is why structured and hylomorphic mereologies are attractive
+alternatives \citep{fine2010part,koslicki2008structure}.
+
+A second problem concerns functional parts. Grammatical functions like
+\term{subject} are not substrings; they are relational roles. Mereology that
+collapses functional parts into material parts misses an essential distinction
+\citep{moltmann1997parts}. Language also unfolds in time, which makes
+atemporal parthood too rigid for speech events \citep{sider2001four}.
+
+\section{Beyond classical: a toolkit for language}
+
+A viable object-level mereology should distinguish material from formal parts
+and allow the same material to compose different wholes. Structured and
+hylomorphic approaches do this by treating arrangement or form as a part in its
+own right \citep{fine2010part,koslicki2008structure}. For linguistic objects,
+formal parts track grammatical organisation rather than spatial layout.
+
+Spatial adjacency is also the wrong default. Phonological and semantic relations
+are often non-local, so adjacency needs its own relation. Mereotopology handles
+connectedness and boundary conditions that classical mereology ignores
+\citep{casatiVarzi1999places}. Rough mereology provides degrees of parthood,
+which is useful when category membership is gradient \citep{polkowski2011rough}.
+
+The toolkit therefore has to track scope and coordination, not just string
+proximity.
+
+Temporal mereology handles the fact that a spoken clause has temporal parts and
+that interactional routines are distributed over time \citep{sider2001four}.
+These extensions aren't optional add-ons; they are the minimum equipment for a
+linguistic part theory.
+
+\section{Typed parthood, adjacency, and fusion}
+
+A single parthood relation is too coarse. Use a family $\leq_L$ indexed by lens.
+A phonotactic constraint is part of a language under $\leq_{\text{phon}}$ but not
+under $\leq_{\text{sem}}$. Typed parthood explains multi-membership without
+collapse and makes overlap principled.
+
+What is a lens? A lens is not just a level label. It's a projectibility regime:
+a way of grouping properties so that induction pays off for a purpose. The HPC
+framework treats projectibility as the criterion for whether a category earns
+its keep, and it's purpose-relative rather than absolute. A lens is the
+projectible profile for a purpose, backed by stabilising mechanisms.
+\footnote{\texttt{HPC book/chapters/chapter06.tex}}
+
+Lenses can cut across traditional modules. A prosodic-edge pattern may cluster
+with clause-type operators even when the relevant properties span phonology and
+syntax. Conversely, the same material can count as part under one lens and only
+adjacent under another. If a proposed lens yields no reliable projections, it
+is a label without mechanistic backing, not a real lens.
+
+Expression-shape constraints are not uniform across languages. Membership tests
+can include articulatory timing, prosodic patterns, and templatic requirements.
+Recognition is a modality- and structure-sensitive check, not a generic
+segmental filter.
+
+A useful first cut divides linguistic infrastructure into three strata:
+\term{expression-shape}, \term{operator}, and \term{payload}. Expression-shape
+constraints are membership tests: they make tokens legible as system members.
+Operator constraints regulate public update, such as clause type or polarity.
+Payload resources contribute conceptual and indexical content and remain open to
+enrichment and extension. The operator stratum is developed
+elsewhere.\footnote{\texttt{Grammaticality\_de\_idealized/subprojects/operator-stratum/main.tex}}
+
+The operator stratum has to be defined by function and scope, not by a segmental
+exponent. Operators can be suprasegmental or embedded, so operator parts do not
+align with orthographic words. A typed mereology keeps these operator parts
+visible even when they are not segmental.
+
+In a feature-structure implementation, the strata correspond to feature
+families: expression-shape lives in \textsc{phon} and \textsc{prosody}, operator
+material in \textsc{op} or clause-type features, and payload in \textsc{sem}
+and contextual features. The mapping is flexible across modalities.
+The feature families are not the lenses themselves; they are the technical
+hosts where lens-specific projectible constraints live.
+
+\subsection{Implementation layer: typed feature structures}
+
+A convenient implementation uses typed feature structures in the HPSG/SBCG
+tradition. A linguistic token is a sign with structured attributes (e.g.,
+\textsc{phon}, \textsc{syn}, \textsc{sem}, \textsc{prosody}, \textsc{op}), and
+types constrain which attributes are present. The result is a formal part
+hierarchy that does not reduce to substring containment.
+
+Typed parthood becomes path inclusion: x is a \textsc{phon}-part of a sign just
+in case x is the value of the \textsc{phon} path; \textsc{op}-parts and
+\textsc{sem}-parts are distinct paths with their own constraints. Multiparthood
+is implemented by shared indices across paths, allowing a single part to be
+simultaneously linked to multiple wholes or tiers.
+
+Kim's SBCG/HPSG correspondence sketches this style of representation, separating
+syntactic and semantic feature families in a single sign.
+\footnote{\texttt{HPC book/correspondence/kim-jongbok-2025-12.md}}
+\ea
+  \avm{
+  [ syn & [ deitality & [ deixis & \dots \\
+                           det-type & \dots \\
+                           hosting & \dots ] ] \\
+    sem & [ definiteness & [ ident & \dots \\
+                             uniq & \dots \\
+                             fam & \dots ] ] ]
+  }
+\z
+
+Adjacency is encoded as an explicit relation inside the feature structure:
+alignment, \textsc{adjac}, or tier-link features that connect objects without
+turning them into parts. Fusion corresponds to the minimal satisfiable feature
+structure that satisfies all constraints across paths; unification is a
+construction step, not the definition of fusion.
+
+Interface phenomena aren't containment relations. Use $\adjac(x,y)$ for systematic
+interaction and realise it as alignment or \textsc{adjac} features in the
+implementation. It marks adjacency, not parthood. When expression-shape
+constraints fail, tokens are not recognised; when operator constraints fail,
+updates misfire; payload mismatches, by contrast, are typically repairable. The
+distinct failure profiles point to adjacency between strata rather than boundary
+violations in a single hierarchy.
+
+Adjacency must also cover cross-tier coordination; the worked examples below
+show how misalignment yields operator failures even when segmental material is
+intact. These are adjacency effects between strata, not containment failures
+inside a single hierarchy.
+
+Define fusion $x \fusion y$ as the smallest whole containing both. Here
+\term{value} is used in the Saussurean sense: a unit's identity as a position in
+a system of contrasts, not a feature-value assignment or a decision-theoretic
+quantity. Constructions are fusions of form, conventional contribution for
+interpretation and update, and distributional constraints, not mere sums of parts
+\citep{goldberg2006constructions}. They inherit restrictions from multiple
+lenses, so they show multi-inheritance across syntax, semantics, and
+information structure. The mereology should track fusions without treating the
+written word as a privileged unit.
+
+\section{Worked examples}
+
+\subsection{A tonal operator system}
+
+Consider a toy language in which clause type is realised by tone. The segmental
+string is well-formed in both declaratives and yes--no questions, but a floating
+high tone docks at the right edge of the prosodic phrase to mark interrogative
+force. The operator is suprasegmental: it's not a segment or affix, and it can
+spread across multiple syllables. The system is not unusual in architecture; it's
+a clean way to expose the object-level relations.
+
+In a typed feature-structure implementation, the utterance is a sign with a
+segmental \textsc{phon} value, a tonal object, an operator feature, and explicit
+alignment constraints. A minimal sketch follows.
+
+\ea
+  \avm{
+  [ phon & < $\sigma_1$, \dots, $\sigma_n$ > \\
+    tone & \1 \\
+    dock & right-edge \\
+    adjac & < \1, $\sigma_{n-1}$, $\sigma_n$ > \\
+    op & q ]
+  }
+\z
+The shared tag indicates multiparthood: the same tonal object is linked to
+multiple syllables. The adjacency relation is encoded by the \textsc{adjac}
+feature rather than by containment.
+
+This yields a clear failure profile. A malformed segmental string fails the
+expression-shape test and is not recognised. If the string is well-formed but
+the operator tone is absent or misaligned, the update fails: hearers can parse
+the segmental material but cannot assign interrogative force. Conversely, if
+the operator tone docks but the payload content is semantically odd, the
+utterance is recognised and the update succeeds, but the payload can be
+repaired or negotiated. These are adjacency effects between strata, not
+boundary violations in a single hierarchy.
+
+Because tone can spread, the construction is a fusion that exceeds any single
+word-like unit. The operator part is typed under the operator lens, while its
+phonological realisation is typed under the prosodic lens. The fusion therefore
+crosses tiers, and the adjacency relation does the work that spatial
+containment would do in a segmental-only system.
+
+The same logic generalises to nonmanual scope in signed languages. The next
+subsection makes that explicit.
+
+\subsection{Nonmanual scope in signed clauses}
+
+Consider a signed clause in which yes--no question force is realised by a
+clause-wide nonmanual (e.g., brow raise) aligned with a manual sequence. The
+manual string can be fully well-formed even when the nonmanual is missing or
+misaligned, so operator material is not a segmental part of the manual tier.
+The implementation can encode this directly.
+
+\ea
+  \avm{
+  [ phon & [ manual & < $m_1$, \dots, $m_k$ > \\
+             nonmanual & \1 ] \\
+    op & [ type & q \\
+           scope & < $m_1$, \dots, $m_k$ > ] \\
+    adjac & < \1, $m_1$, \dots, $m_k$ > ]
+  }
+\z
+The tag marks a single nonmanual part aligned with multiple manual signs. The
+operator part is typed under the \textsc{op} path, while its phonological
+realisation is under \textsc{phon}; adjacency is captured by an explicit
+\textsc{adjac} feature rather than by containment.
+
+Failure profiles mirror the tonal case. A malformed manual sequence blocks
+recognition. A missing or mis-scoped nonmanual yields an update failure even
+with intact manual material. Payload oddities remain repairable. This shows
+that typed parthood and adjacency work across modalities without privileging
+string adjacency or word boundaries.
+
+\section{Phonology: layered parts and cross-tier coupling}
+
+The prosodic hierarchy offers a clean part--whole picture at first glance: units
+nest from syllable to utterance \citep{selkirk1984phonology,nesporVogel1986prosodic}.
+But the hierarchy is level-bounded rather than fully transitive, which already
+suggests typed parthood rather than a single parthood relation.
+
+Feature geometry adds another layer of complexity. Features organise under
+class nodes, and they can spread or delink independently \citep{clements1985geometry}.
+That makes a segment a structured whole whose formal part is the feature
+organisation, not a mere set of features.
+
+Autosegmental phonology pushes further. A single tone can associate to multiple
+syllables, and a syllable can host multiple tones \citep{goldsmith1976autosegmental}.
+Those adjacency relations behave like cross-tier association rather than
+parthood. A phonological object-level mereology should treat adjacency as its
+own relation, coordinated with parthood but not reducible to it.
+
+Signed phonology shows a similar architecture, with manual and nonmanual tiers
+that align by coordination rather than containment. The resulting phonological
+objects are layered wholes whose parts are distributed across articulators and
+time.
+
+\section{Morphology: parts that interpenetrate}
+
+Concatenative morphology fits classical parthood: prefixes and suffixes are
+proper parts of the word. Non-concatenative morphology does not. Root-and-
+pattern systems interleave consonantal roots and vocalic templates, so the parts
+are not contiguous substrings \citep{mccarthy1981prosodic}.
+
+Polysynthetic morphology makes the misfit even clearer. A single word-like unit
+can encode what would be a full clause in English, with argument structure,
+voice, aspect, and other operators fused into one complex object. The word is
+therefore a constructed whole whose parts correspond to clausal functions, and
+the relevant parthood relations cut across the usual word boundary.
+
+Infixation and suprasegmental morphology are even clearer. A tone morpheme can
+alter pitch without adding segmental material, and infixes split their hosts.
+These cases show that morphological parts can be operations over representations
+rather than spatial chunks. Simultaneous morphology strengthens the point:
+parts need not be linearly ordered substrings; they can be overlapping
+articulatory gestures that co-compose a single word-like unit.
+
+Realizational and word-based approaches capture this shift by treating
+morphology as rule systems or paradigmatic mappings rather than concatenation
+\citep{anderson1992amorphous,stump2001inflectional,aronoff1976word}.
+A typed mereology can represent these as formal parts or as operations that
+compose with adjacency rather than strict containment.
+
+\section{Syntax: multiparthood and functional parts}
+
+Constituency often looks mereological: phrases contain words, and phrasal parts
+jointly recur. But overlapping dependencies, discontinuous constituents, and
+shared substructures require more than extensionality.
+
+Cross-linguistic syntax sharpens the problem. In polysynthetic languages,
+relations that look clausal in English can be realised inside a single word-like
+unit, so the relevant parts are not aligned with word boundaries. These facts
+push toward a notion of syntactic part defined by role and scope rather than by
+string position.
+
+Mereological syntax explicitly models multiparthood. A single object can be a
+part of multiple larger objects at once \citep{adger2025mereological}. This fits
+control, raising, and shared-structure phenomena without treating parthood as
+tree-based inclusion alone.
+
+Adger goes further, recasting syntactic derivation itself as a hylomorphic,
+pluralistic mereology with \term{subjoin} and dimensions of parthood that
+differentiate complements from specifiers \citep{adger2025mereological}. That
+programme is intriguing but I'm not persuaded it's the right direction for
+syntax. The pressure points for object-level mereology are elsewhere: interface
+relations, stability mechanisms, and how linguistic objects persist across use.
+I treat Adger's system as a contrast class rather than a template.
+
+The deeper split is between material and functional parts. A clause can contain
+a noun phrase as material and still distinguish its \term{subject} as a
+functional role. Functional roles can be tracked by suprasegmental or spatial
+material rather than by a segmental head, which reinforces the
+material/functional split. This pushes toward a two-track parthood model:
+constituency as material parthood and grammatical relations as formal parthood
+\citep{moltmann1997parts}.
+
+An HPSG-style implementation makes the split concrete. Valence features such as
+\textsc{subj} and \textsc{comps} encode functional parts separately from
+constituent structure, and \textsc{slash}-style nonlocal features track
+displaced dependents without treating them as missing material.
+\footnote{\texttt{compass\_artifact\_wf-312471f0-0d41-4504-be06-ef0544048b12\_text\_markdown.md}}
+This provides an explicit formal realisation of multiparthood and of the
+material/functional distinction.
+
+\section{Semantics: lattice structure and event parts}
+
+Semantic mereology is the most developed linguistic application. Link's lattice
+semantics treats plural individuals as sums in a join-semilattice, providing a
+clean notion of part and sum for plural and mass reference \citep{link1983plurals}.
+
+Event semantics extends the same machinery to the verbal domain. Event parts can
+compose, and aspectual structure can be tied to the part structure of objects
+and events \citep{bach1986algebra,krifka1998origins,landman2000events}.
+The result is a clear case where fusion and parthood have formal semantic work
+to do.
+
+Semantic parts can be anchored to spatial or prosodic structures rather than
+to strings alone. Reference tracking can be built on spatial placement, and
+scope can be marked without segmental content. These cases motivate semantic
+parts aligned with spatial and prosodic structures rather than with segmental
+sequences alone.
+
+The semantics literature also underscores the need for typed parts. The same
+material can be an \term{m}-part in a mass reading and an \term{i}-part in a count
+reading, depending on the domain of interpretation. A typed mereology captures
+that without multiplying entities.
+
+\section{HPC realism and double-fuzzy mereology}
+
+Homeostatic property cluster theory treats kinds as clusters of properties
+maintained by stabilising mechanisms \citep{boyd1991realism}. Linguistic kinds
+fit this profile: they tolerate variation while staying projectible. Slater's
+stable-cluster refinement helps where causal mechanisms are social or
+institutional rather than biological \citep{slater2015natural}.
+
+Modality variation supplies different stabilisers without changing the basic
+kind structure. Articulatory routines, prosodic patterns, and templatic
+regularities can each maintain clusters. The parts remain fuzzy, but the
+stabilisers are concrete.
+
+For object-level mereology, the result is a double-fuzzy problem. Wholes can be
+HPC kinds, and their parts can be HPC kinds too. A construction is a whole with
+parts, but its sub-constructions can also be gradient, mechanism-maintained
+clusters. The ontology is nested rather than crisp.
+
+Construction grammar provides a testing ground. Constructions are form--meaning
+pairings at multiple levels of abstraction, and they are maintained by usage,
+analogy, and coordination \citep{goldberg2006constructions,croft2001radical}.
+A typed mereology lets the same object be a syntactic part, a semantic part, and
+an operator part without forcing a single hierarchy.
+
+\section{Diagnostics and predictions}
+
+Mechanism stories should earn their keep. A category should be projectible,
+backed by stabilisers, and sensitive to perturbation. These diagnostics can be
+ported to mereology. A part claim should predict how the system reacts when the
+part is missing, distorted, or reweighted.
+
+Three response profiles help. \term{Slip} errors stay within a contrast system,
+\term{jam} errors crash after locally coherent assembly, and \term{mis-tracking}
+preserves form while drifting in inference. Those profiles locate where
+adjacency is tight, where it's architectural, and where it's loose.
+
+The diagnostics should track failure profiles across modalities, not just
+across levels. The worked examples already show how operator misalignment can
+crash updates even when segmental material is intact.
+
+The diagnostics yield testable predictions:
+\begin{enumerate}
+  \item If a construction is a genuine fusion, perturbing a sub-construction
+  should ripple across form, meaning, and distribution, not remain local.
+  \item If a boundary is maintained by preemption and coordination
+  \citep{goldberg2011preemption,lewis1969convention}, repair behaviour should be
+  categorical even when parsing succeeds.
+  \item If a boundary is merely taxonomic, perturbations should not propagate and
+  the category should fragment under transmission.
+  \item If operator material is suprasegmental or gestural, operator failures
+  should crash updates even when segmental or manual material is intact.
+  \item If clausal structure is packaged inside a word-like unit, perturbing
+  internal operator parts should yield clause-level failures rather than
+  word-level noise.
+\end{enumerate}
+
+These predictions align with the decomposition of grammatical status into
+mapping viability, interpretive coherence, and repertoire status, where
+ungrammaticality is itself a felt stabiliser.
+\footnote{\texttt{Grammaticality\_de\_idealized/subprojects/asterisk-de-idealized/main.tex}}
+
+\section{Conclusion}
+
+An object-level mereology for language should be non-classical. It should allow
+structured wholes, functional parts, cross-tier adjacency, degrees of parthood,
+and temporal extension. Typed parthood and adjacency provide the minimal
+relations, and HPC realism supplies the stabiliser story that makes them
+empirical. The account must remain modality-neutral; otherwise the parthood
+claims are artefacts of English-like segmentation rather than features of
+language.
+Implementing the primitives in typed feature structures makes those claims
+computable and shows how multiparthood and adjacency can be represented without
+building in a specific grammatical theory.
+
+The payoff is methodological. Boundary cases are not noise; they are where
+stabilisers decouple and mechanisms become visible. If the stabilisers are real,
+perturbations should shift category boundaries in predictable directions. If
+they do not, the mechanism story should be revised.
+
+\section*{Acknowledgements}
+
+This paper was drafted with the assistance of large language models (Claude,
+Gemini, and GPT-4). All content has been reviewed and revised by the author,
+who takes full responsibility for the final text.
+
+\printbibliography
+
+\end{document}
