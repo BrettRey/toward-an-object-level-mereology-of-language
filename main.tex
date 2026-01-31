@@ -223,14 +223,28 @@ written word as a privileged unit.
 
 \section{Worked examples}
 
+Each example makes a mereological claim: which objects are parts under a lens
+($\leq_{\text{phon}}$, $\leq_{\text{op}}$, $\leq_{\text{sem}}$), which relations
+are \term{adjacency}, and what the relevant fusion is. The examples are small on
+purpose, but they make the part/whole architecture explicit, including the
+typing of parts across lenses.
+
 \subsection{A tonal operator system}
 
 Consider a toy language in which clause type is realised by tone. The segmental
-string is well-formed in both declaratives and yes--no questions, but a floating
-high tone docks at the right edge of the prosodic phrase to mark interrogative
-force. The operator is suprasegmental: it's not a segment or affix, and it can
-spread across multiple syllables. The system is not unusual in architecture; it's
-a clean way to expose the object-level relations.
+string is well-formed in both declaratives and yes--no interrogatives, but a
+floating high tone docks at the right edge of the prosodic phrase to mark
+interrogative clause type. The operator is suprasegmental: it's not a segment or
+affix, and it can spread across multiple syllables. The system is not unusual in
+architecture; it's a clean way to expose the object-level relations. An
+interrogative clause type typically yields a question update, but the operator
+isn't identical to the speech act.
+
+The clause is the fusion of a payload object and an operator object. Under
+$\leq_{\text{op}}$ the clause has an \textsc{op} part; under
+$\leq_{\text{phon}}$ the tone is a phonological part and stands in
+\textsc{adjac} to syllables. The tone realises the operator, but it isn't a
+segmental part of the syllables.
 
 In a typed feature-structure implementation, the utterance is a sign with a
 segmental \textsc{phon} value, a tonal object, an operator feature, and explicit
@@ -242,7 +256,8 @@ alignment constraints. A minimal sketch follows.
     tone & \1 \\
     dock & right-edge \\
     adjac & < \1, $\sigma_{n-1}$, $\sigma_n$ > \\
-    op & q ]
+    op & [ type & interrogative \\
+           expon & \1 ] ]
   }
 \z
 The shared tag indicates multiparthood: the same tonal object is linked to
@@ -252,8 +267,8 @@ feature rather than by containment.
 This yields a clear failure profile. A malformed segmental string fails the
 expression-shape test and is not recognised. If the string is well-formed but
 the operator tone is absent or misaligned, the update fails: hearers can parse
-the segmental material but cannot assign interrogative force. Conversely, if
-the operator tone docks but the payload content is semantically odd, the
+the segmental material but can't assign interrogative clause type. Conversely,
+if the operator tone docks but the payload content is semantically odd, the
 utterance is recognised and the update succeeds, but the payload can be
 repaired or negotiated. These are adjacency effects between strata, not
 boundary violations in a single hierarchy.
@@ -269,18 +284,25 @@ subsection makes that explicit.
 
 \subsection{Nonmanual scope in signed clauses}
 
-Consider a signed clause in which yes--no question force is realised by a
-clause-wide nonmanual (e.g., brow raise) aligned with a manual sequence. The
+Consider a signed clause in which yes--no interrogative clause type is realised
+by a clause-wide nonmanual (e.g., brow raise) aligned with a manual sequence. The
 manual string can be fully well-formed even when the nonmanual is missing or
 misaligned, so operator material is not a segmental part of the manual tier.
 The implementation can encode this directly.
+
+The mereological claim matches the tonal case. The clause is a fusion of a
+manual payload object and a nonmanual operator object. Under $\leq_{\text{op}}$
+the clause has an operator part; under $\leq_{\text{phon}}$ the nonmanual is a
+phonological part that stands in an \textsc{adjac} relation to the manual tier
+rather than being a manual segmental part.
 
 \ea
   \avm{
   [ phon & [ manual & < $m_1$, \dots, $m_k$ > \\
              nonmanual & \1 ] \\
-    op & [ type & q \\
-           scope & < $m_1$, \dots, $m_k$ > ] \\
+    op & [ type & interrogative \\
+           scope & < $m_1$, \dots, $m_k$ > \\
+           expon & \1 ] \\
     adjac & < \1, $m_1$, \dots, $m_k$ > ]
   }
 \z
